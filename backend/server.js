@@ -30,7 +30,10 @@ const corsOptions = {
 };
 
 app.use(cors(corsOptions));
-app.options('*', cors(corsOptions));
+
+app.options('/api/audit', cors(corsOptions), (_req, res) => {
+  res.sendStatus(204);
+});
 
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
