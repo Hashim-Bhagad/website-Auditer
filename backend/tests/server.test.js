@@ -9,6 +9,16 @@ describe('POST /api/audit', () => {
     jest.clearAllMocks();
   });
 
+  it('allows the deployed Vercel origin for preflight requests', async () => {
+    const res = await request(app)
+      .options('/api/audit')
+      .set('Origin', 'https://website-auditer.vercel.app')
+      .set('Access-Control-Request-Method', 'POST');
+
+    expect(res.status).toBe(204);
+    expect(res.headers['access-control-allow-origin']).toBe('https://website-auditer.vercel.app');
+  });
+
   it('returns a report for a valid request', async () => {
     fetchMock.mockResolvedValue({
       ok: true,

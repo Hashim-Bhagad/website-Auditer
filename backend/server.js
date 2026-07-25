@@ -7,12 +7,30 @@ const { validateUrl } = require('./lib/validate');
 const app = express();
 app.use(express.json());
 
+const normalizeOrigin = (value) => (typeof value === 'string' ? value.replace(/\/$/, '') : '');
 const allowedOrigins = [
   'http://localhost:5173',
+  'http://localhost:3000',
   process.env.FRONTEND_URL,
-].filter(Boolean);
+].filter(Boolean).map(normalizeOrigin);
 
-app.use(cors({ origin: allowedOrigins.length ? allowedOrigins : true }));
+const corsOptions = {
+  origin: (origin, callback) => {
+    const normalizedOrigin = normalizeOrigin(origin);
+
+    if (!origin || allowedOrigins.includes(normalizedOrigin) || normalizedOrigin.endsWith('.vercel.app') || normalizedOrigin.endsWith('.render.com')) {
+      callback(null, true);
+      return;
+    }
+
+    callback(null, false);
+  },
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.get('/health', (_req, res) => {
   res.json({ status: 'ok' });
