@@ -40,6 +40,15 @@ function App() {
 
       {status === 'success' && report ? <ReportCard report={report} /> : null}
       {status === 'error' ? <ErrorMessage error={error} /> : null}
+
+      <footer className="credit-footer">
+        <p>
+          Built for Digital Heroes Training Task —{' '}
+          <a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer">
+            digitalheroesco.com
+          </a>
+        </p>
+      </footer>
     </main>
   );
 }

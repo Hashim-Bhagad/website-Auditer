@@ -153,3 +153,22 @@
   white-space: nowrap;
   border: 0;
 }
+
+.credit-footer {
+  margin-top: 80px;
+  padding-top: 24px;
+  border-top: 1px solid #e2e8f0;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.875rem;
+}
+
+.credit-footer a {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.credit-footer a:hover {
+  text-decoration: underline;
+}
